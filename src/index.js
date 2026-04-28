@@ -4,8 +4,6 @@ import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import Home from './pages/Home'
 import Survey from './pages/Survey'
 import Header from './components/Header'
-import ClientForm from './components/ClientForm'
-import FreelanceForm from './components/FreelanceForm'
 
 const domNode = document.getElementById('root')
 const root = createRoot(domNode)
@@ -16,10 +14,7 @@ root.render(
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/survey" element={<Survey />}>
-          <Route path="client" element={<ClientForm />} />
-          <Route path="freelance" element={<FreelanceForm />} />
-        </Route>
+        <Route path="/survey/:questionNumber" element={<Survey />} />
       </Routes>
     </Router>
   </React.StrictMode>
